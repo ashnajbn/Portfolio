@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ashna Jabin NK</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+/* ===========================
+   ASHNA JABIN NK — Personal Site
+   Theme: Nature-editorial, sage & earth
+   =========================== */
+
+:root {
+  --sage: #7a9e7e;
+  --sage-light: #a8c5a0;
+  --sage-dark: #4a7a4e;
+  --earth: #8b6f47;
+  --cream: #f5f0e8;
+  --warm-white: #faf7f2;
+  --dark: #1e2420;
+  --dark-mid: #2d3a30;
+  --text: #3a4a3d;
+  --text-light: #7a8f7d;
+  --accent: #c4854a;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --radius: 4px;
+  --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--warm-white);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+
+/* ===== NAV ===== */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(122, 158, 126, 0.15);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--sage-dark);
+  letter-spacing: 0.08em;
+}
+
+.nav-links { list-style: none; display: flex; gap: 36px; }
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  transition: var(--transition);
+}
+
+.nav-links a:hover { color: var(--sage-dark); }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1800&q=80') center/cover no-repeat;
+  filter: saturate(0.6) brightness(0.55);
+  transform: scale(1.05);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1.12); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(30, 36, 32, 0.55) 0%,
+    rgba(74, 122, 78, 0.25) 50%,
+    rgba(30, 36, 32, 0.7) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 700px;
+  padding: 0 24px;
+  animation: fadeUp 1s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  margin-bottom: 20px;
+  animation: fadeUp 1s 0.15s ease both;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+  animation: fadeUp 1s 0.25s ease both;
+}
+
+.hero-name em { font-style: italic; color: var(--sage-light); }
+
+.hero-tagline {
+  font-size: 1rem;
+  color: rgba(245, 240, 232, 0.75);
+  font-weight: 300;
+  margin-bottom: 40px;
+  animation: fadeUp 1s 0.35s ease both;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 1s 0.45s ease both;
+}
+
+.btn-primary {
+  background: var(--sage);
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 32px;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.btn-primary:hover { background: var(--sage-dark); transform: translateY(-2px); }
+
+.btn-ghost {
+  border: 1px solid rgba(245, 240, 232, 0.4);
+  color: var(--cream);
+  text-decoration: none;
+  padding: 14px 32px;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: var(--transition);
+}
+
+.btn-ghost:hover {
+  background: rgba(245, 240, 232, 0.1);
+  border-color: rgba(245, 240, 232, 0.7);
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 36px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.hero-scroll-indicator span {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 232, 0.5);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(245,240,232,0.5), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ===== SECTIONS ===== */
+.section { padding: 100px 48px; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+.section-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section-label.center { text-align: center; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--dark);
+  margin-bottom: 48px;
+}
+
+.section-title.center { text-align: center; }
+.section-title em { font-style: italic; color: var(--sage-dark); }
+
+/* ===== ABOUT ===== */
+.about { background: var(--warm-white); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-image-wrap { position: relative; }
+
+.about-image-frame { position: relative; border-radius: 2px; overflow: visible; }
+
+.about-photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  border-radius: 2px;
+  filter: saturate(0.9);
+}
+
+.about-image-accent {
+  position: absolute;
+  top: -12px; right: -12px;
+  width: 60%; height: 60%;
+  border: 1px solid var(--sage);
+  border-radius: 2px;
+  z-index: -1;
+  opacity: 0.4;
+}
+
+.about-badge {
+  position: absolute;
+  bottom: -20px; left: -20px;
+  background: var(--dark);
+  color: var(--cream);
+  padding: 20px 24px;
+  border-radius: 2px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.badge-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--sage-light);
+  line-height: 1;
+}
+
+.badge-text { font-size: 0.72rem; line-height: 1.5; color: rgba(245,240,232,0.7); }
+
+.about-text { padding-left: 20px; }
+
+.about-desc {
+  color: var(--text-light);
+  font-size: 0.96rem;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.about-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(122, 158, 126, 0.2);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+/* ===== SKILLS ===== */
+.skills-section {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.skills-section::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(122,158,126,0.12) 0%, transparent 70%);
+}
+
+.skills-section .section-label { color: var(--sage-light); }
+.skills-section .section-title { color: var(--cream); }
+.skills-section .section-title em { color: var(--sage-light); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(122,158,126,0.1);
+  border: 1px solid rgba(122,158,126,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skill-card {
+  background: var(--dark-mid);
+  padding: 36px 28px;
+  transition: var(--transition);
+  position: relative;
+}
+
+.skill-card:hover { background: rgba(74, 122, 78, 0.12); }
+
+.skill-icon {
+  width: 44px; height: 44px;
+  color: var(--sage);
+  margin-bottom: 18px;
+}
+
+.skill-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+
+.skill-card p {
+  font-size: 0.85rem;
+  color: rgba(245,240,232,0.55);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.skill-tags span {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sage-light);
+  border: 1px solid rgba(122,158,126,0.3);
+  padding: 3px 10px;
+  border-radius: 2px;
+}
+
+/* ===== EXPERIENCE ===== */
+.experience-section {
+  background: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=70') center/cover no-repeat fixed;
+  position: relative;
+}
+
+.experience-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(250, 247, 242, 0.93);
+}
+
+.experience-section .container { position: relative; }
+
+.timeline { max-width: 720px; position: relative; }
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--sage), rgba(122,158,126,0.1));
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 36px;
+  margin-bottom: 48px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -5px; top: 8px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--sage);
+  border: 2px solid var(--warm-white);
+  box-shadow: 0 0 0 3px rgba(122,158,126,0.3);
+}
+
+.timeline-date {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--text-light);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.timeline-type {
+  display: inline-block;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 2px;
+  margin-bottom: 10px;
+}
+
+.timeline-type.edu { background: rgba(122,158,126,0.12); color: var(--sage-dark); }
+.timeline-type.work { background: rgba(196,133,74,0.1); color: var(--earth); }
+
+.timeline-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.timeline-org {
+  font-size: 0.82rem;
+  color: var(--sage-dark);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.timeline-body p {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* ===== PROJECTS ===== */
+.projects-section { background: var(--cream); }
+
+.project-card-big {
+  background: var(--warm-white);
+  border: 1px solid rgba(122,158,126,0.2);
+  border-radius: 4px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  overflow: hidden;
+  position: relative;
+}
+
+.project-bg-text {
+  position: absolute;
+  top: -20px; right: -20px;
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 300;
+  color: rgba(122,158,126,0.07);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.project-content {
+  padding: 52px 48px;
+  border-right: 1px solid rgba(122,158,126,0.12);
+}
+
+.project-date {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sage);
+  display: block;
+  margin-bottom: 16px;
+}
+
+.project-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--dark);
+  margin-bottom: 18px;
+}
+
+.project-content p {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.project-highlights { list-style: none; margin-bottom: 28px; }
+
+.project-highlights li {
+  font-size: 0.85rem;
+  color: var(--text);
+  padding: 7px 0 7px 18px;
+  position: relative;
+  border-bottom: 1px solid rgba(122,158,126,0.1);
+}
+
+.project-highlights li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--sage);
+  font-size: 0.8rem;
+}
+
+.project-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.project-tools span {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(122,158,126,0.1);
+  color: var(--sage-dark);
+  padding: 5px 12px;
+  border-radius: 2px;
+}
+
+.project-visual {
+  padding: 52px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(160deg, var(--dark) 0%, var(--dark-mid) 100%);
+}
+
+.project-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 180px;
+  width: 100%;
+  max-width: 280px;
+  padding: 0 10px;
+  margin-bottom: 16px;
+}
+
+.chart-bar {
+  flex: 1;
+  height: var(--h);
+  background: linear-gradient(to top, var(--sage-dark), var(--sage-light));
+  border-radius: 2px 2px 0 0;
+  position: relative;
+  transition: var(--transition);
+  cursor: default;
+}
+
+.chart-bar:hover { filter: brightness(1.2); }
+
+.chart-bar span {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.58rem;
+  color: rgba(245,240,232,0.4);
+  white-space: nowrap;
+}
+
+.chart-label {
+  font-size: 0.7rem;
+  color: rgba(245,240,232,0.35);
+  text-align: center;
+  margin-top: 28px;
+  max-width: 200px;
+  line-height: 1.6;
+}
+
+/* ===== CERTS ===== */
+.certs-section { background: var(--warm-white); }
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cert-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 32px;
+  border: 1px solid rgba(122,158,126,0.2);
+  border-radius: 4px;
+  background: var(--cream);
+  transition: var(--transition);
+}
+
+.cert-card:hover {
+  border-color: var(--sage);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(74,122,78,0.08);
+}
+
+.cert-logo { width: 44px; height: 44px; color: var(--sage); flex-shrink: 0; }
+
+.cert-issuer {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sage);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cert-info h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--dark);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.cert-year { font-size: 0.75rem; color: var(--text-light); }
+
+/* ===== CONTACT ===== */
+.contact-section {
+  background: url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600&q=70') center/cover no-repeat;
+  position: relative;
+}
+
+.contact-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 36, 32, 0.88);
+}
+
+.contact-inner {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-bg-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: 10rem;
+  font-weight: 300;
+  color: rgba(122,158,126,0.06);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.contact-section .section-label { color: var(--sage-light); }
+.contact-section .section-title { color: var(--cream); }
+.contact-section .section-title em { color: var(--sage-light); }
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 28px;
+  border: 1px solid rgba(122,158,126,0.2);
+  border-radius: 4px;
+  text-decoration: none;
+  transition: var(--transition);
+  text-align: left;
+}
+
+.contact-card:hover {
+  background: rgba(122,158,126,0.1);
+  border-color: var(--sage);
+}
+
+.contact-icon {
+  width: 44px; height: 44px;
+  background: rgba(122,158,126,0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--sage-light);
+  flex-shrink: 0;
+}
+
+.contact-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.4);
+  margin-bottom: 2px;
+}
+
+.contact-value { display: block; font-size: 0.9rem; color: var(--cream); }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--dark);
+  padding: 24px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: rgba(245,240,232,0.3);
+  letter-spacing: 0.08em;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .nav { padding: 0 24px; }
+  .nav-links { gap: 20px; }
+  .section { padding: 72px 24px; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-image-wrap { max-width: 360px; }
+  .about-text { padding-left: 0; }
+
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .project-card-big { grid-template-columns: 1fr; }
+  .project-content { border-right: none; border-bottom: 1px solid rgba(122,158,126,0.12); }
+
+  .certs-grid { grid-template-columns: 1fr; }
+  .footer { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .hero-name { font-size: 3.2rem; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .hero-cta { flex-direction: column; align-items: center; }
+  .contact-bg-text { font-size: 5rem; }
+}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <span class="nav-logo">AJ</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Data Analytics &amp; Computational Science</p>
+      <h1 class="hero-name">Ashna<br/><em>Jabin NK</em></h1>
+      <p class="hero-tagline">Turning numbers into narratives — where mathematics meets meaning.</p>
+      <div class="hero-cta">
+        <a href="#about" class="btn-primary">Explore My Work</a>
+        <a href="mailto:ashnajbn@gmail.com" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="about-grid">
+      <div class="about-image-wrap">
+        <div class="about-image-frame">
+          <!-- Place your photo (1000004587_jpg.jpeg) in the same folder as index.html -->
+          <img src="profile.jpeg" alt="Ashna Jabin NK" class="about-photo"/>
+          <div class="about-image-accent"></div>
+        </div>
+        <div class="about-badge">
+          <span class="badge-num">2025</span>
+          <span class="badge-text">MSc Student<br/>Digital University Kerala</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">Analyst by training,<br/><em>thinker by nature</em></h2>
+        <p class="about-desc">I'm a Data Analytics postgraduate student with a foundation in Mathematics and a passion for quantitative research. I find beauty in patterns — whether in statistical models, behavioural data, or the elegant structure of abstract algebra.</p>
+        <p class="about-desc">Beyond the numbers, I've served as Technology Lead at IEDC, mentoring student teams and driving innovation. I believe the best insights come when analytical rigour meets genuine curiosity.</p>
+        <div class="about-meta">
+          <div class="meta-item"><span class="meta-icon">📍</span><span>India</span></div>
+          <div class="meta-item"><span class="meta-icon">🎓</span><span>MSc Data Analytics</span></div>
+          <div class="meta-item"><span class="meta-icon">📊</span><span>Python · Statistics · Visualization</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section skills-section" id="skills">
+    <div class="container">
+      <p class="section-label center">Capabilities</p>
+      <h2 class="section-title center">What I bring<br/><em>to the table</em></h2>
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="1.5"/><path d="M14 30 L20 22 L26 27 L34 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Data Analysis</h3>
+          <p>Statistical analysis, hypothesis testing, and quantitative research applied to real-world datasets.</p>
+          <div class="skill-tags"><span>Python</span><span>Excel</span><span>Statistics</span></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="32" height="32" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M16 28 L20 22 L24 25 L30 18 L34 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Data Visualization</h3>
+          <p>Transforming complex data into clear, compelling visual stories that drive understanding and decision-making.</p>
+          <div class="skill-tags"><span>Charts</span><span>Dashboards</span><span>Reporting</span></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M12 36 L18 24 L24 28 L30 16 L36 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40 L40 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 8 L8 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Mathematics</h3>
+          <p>Strong foundation in abstract algebra and mathematical reasoning, forming the backbone of analytical thinking.</p>
+          <div class="skill-tags"><span>Abstract Algebra</span><span>Quantitative</span></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M16 18 L10 24 L16 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 18 L38 24 L32 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 14 L22 34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Python Programming</h3>
+          <p>Python for data manipulation, analysis pipelines, and computational problem-solving.</p>
+          <div class="skill-tags"><span>Python</span><span>Data Pipelines</span></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 10 C16 10 10 16 10 24 C10 32 16 38 24 38 C32 38 38 32 38 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M30 10 L38 10 L38 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 24 L38 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Cloud &amp; Data Management</h3>
+          <p>Certified in Google Cloud data management and analytics platforms for scalable data solutions.</p>
+          <div class="skill-tags"><span>Google Cloud</span><span>Data Storage</span></div>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="18" r="6" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="34" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="36" cy="34" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M18 22 L14 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M30 22 L34 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Leadership &amp; Mentorship</h3>
+          <p>Proven experience leading technology teams, mentoring peers, and driving innovation in student communities.</p>
+          <div class="skill-tags"><span>Team Lead</span><span>IEDC</span><span>Mentoring</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section experience-section" id="experience">
+    <div class="container">
+      <p class="section-label">Journey</p>
+      <h2 class="section-title">Education &amp;<br/><em>Experience</em></h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2025 – Present</div>
+          <div class="timeline-body">
+            <span class="timeline-type edu">Education</span>
+            <h3>MSc, Data Analytics &amp; Computational Science</h3>
+            <p class="timeline-org">Digital University Kerala</p>
+            <p>Advancing expertise in data analysis, Python, visualization, and problem solving at one of India's premier digital universities.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Apr 2024 – Apr 2025</div>
+          <div class="timeline-body">
+            <span class="timeline-type work">Experience</span>
+            <h3>Technology Lead</h3>
+            <p class="timeline-org">IEDC MES Mampad College</p>
+            <p>Led technology initiatives for student-led innovation projects and startups. Mentored teams on technical problem-solving and promoted adoption of technology in innovation-driven projects.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2022 – 2025</div>
+          <div class="timeline-body">
+            <span class="timeline-type edu">Education</span>
+            <h3>BSc Mathematics</h3>
+            <p class="timeline-org">Dr. Ghafoor Memorial MES Mampad College · Grade A</p>
+            <p>Built a rigorous foundation in mathematics with active participation in the National Service Scheme (NSS).</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">Jan 2023 – Mar 2024</div>
+          <div class="timeline-body">
+            <span class="timeline-type work">Experience</span>
+            <h3>Social Officer</h3>
+            <p class="timeline-org">IEDC MES Mampad College</p>
+            <p>Coordinated community outreach and socially impactful innovation projects, facilitating meaningful collaboration between students and the community.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">2020 – 2022</div>
+          <div class="timeline-body">
+            <span class="timeline-type edu">Education</span>
+            <h3>Higher Secondary, Science</h3>
+            <p class="timeline-org">Kerala Board of Public Examination · Grade A+</p>
+            <p>Achieved top grades in the Science stream, laying the groundwork for a career in quantitative disciplines.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section projects-section" id="projects">
+    <div class="container">
+      <p class="section-label center">Research</p>
+      <h2 class="section-title center">Featured<br/><em>Project</em></h2>
+      <div class="project-card-big">
+        <div class="project-bg-text">Research</div>
+        <div class="project-content">
+          <span class="project-date">Jul 2024 – Mar 2025</span>
+          <h3>Statistical Study on Effects of Short-form Videos on Human Psychology</h3>
+          <p>An in-depth quantitative research project exploring the behavioral and psychological impacts of short-form video content consumption. Applied hypothesis testing and advanced statistical techniques to identify patterns in psychological responses.</p>
+          <ul class="project-highlights">
+            <li>Conducted full statistical analysis on behavioral data</li>
+            <li>Applied hypothesis testing frameworks</li>
+            <li>Identified and interpreted psychological response patterns</li>
+            <li>Quantitative research from design through conclusions</li>
+          </ul>
+          <div class="project-tools">
+            <span>Statistical Analysis</span><span>Hypothesis Testing</span>
+            <span>Quantitative Research</span><span>Data Interpretation</span>
+          </div>
+        </div>
+        <div class="project-visual">
+          <div class="project-chart">
+            <div class="chart-bar" style="--h:60%"><span>Baseline</span></div>
+            <div class="chart-bar" style="--h:85%"><span>30 min</span></div>
+            <div class="chart-bar" style="--h:45%"><span>60 min</span></div>
+            <div class="chart-bar" style="--h:92%"><span>90 min</span></div>
+            <div class="chart-bar" style="--h:38%"><span>120 min</span></div>
+          </div>
+          <p class="chart-label">Psychological impact index over viewing duration</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="section certs-section">
+    <div class="container">
+      <p class="section-label center">Credentials</p>
+      <h2 class="section-title center">Certifications</h2>
+      <div class="certs-grid">
+        <div class="cert-card">
+          <div class="cert-logo">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.2"/><path d="M12 20 L18 26 L28 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="cert-info">
+            <span class="cert-issuer">Google Cloud</span>
+            <h4>Data Management and Storage in the Cloud</h4>
+            <span class="cert-year">2026</span>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-logo">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.2"/><path d="M12 20 L18 26 L28 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="cert-info">
+            <span class="cert-issuer">Google Cloud</span>
+            <h4>Introduction to Data Analytics in Google Cloud</h4>
+            <span class="cert-year">2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="contact-inner">
+      <div class="contact-bg-text">Hello</div>
+      <p class="section-label center">Let's connect</p>
+      <h2 class="section-title center">Open to opportunities,<br/><em>conversations &amp; collaborations</em></h2>
+      <div class="contact-links">
+        <a href="mailto:ashnajbn@gmail.com" class="contact-card">
+          <div class="contact-icon">✉</div>
+          <div>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">ashnajbn@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/ashna-jabin-371131270" target="_blank" class="contact-card">
+          <div class="contact-icon">in</div>
+          <div>
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">ashna-jabin-371131270</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>© 2026 Ashna Jabin NK</span>
+    <span>Data Analytics · India</span>
+  </footer>
+
+</body>
+</html>
